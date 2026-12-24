@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -165,7 +166,7 @@ public class SvrUptimeCommon {
         query.then(gametime).then(realtime);
 
         var admin = Commands.literal("admin")
-            .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal("broadcast")
                 .then(Commands.literal("enable") .executes(ctx -> setBroadcast(ctx.getSource(), true)))
                 .then(Commands.literal("disable").executes(ctx -> setBroadcast(ctx.getSource(), false))))

@@ -7,5 +7,5 @@ pluginManagement {
     }
 }
 
-rootProject.name = "svrUptime_multi_26.1-3"
+rootProject.name = "svrUptime_multi_26.4"
 include("common", "fabric", "neoforge")
