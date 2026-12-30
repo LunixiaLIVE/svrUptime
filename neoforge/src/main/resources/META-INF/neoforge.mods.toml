@@ -6,8 +6,9 @@ license = "MIT"
     modId = "svruptime"
     version = "${version}"
     displayName = "svrUptime"
+    authors = "LunixiaLIVE"
     description = "Broadcasts server uptime in Minecraft and real-world time at the start of each in-game day."
-    displayURL = "https://github.com/LunixiaLIVE/Lunixia-Minecraft-QOL-Mods"
+    displayURL = "https://github.com/LunixiaLIVE/svrUptime"
 
 [[dependencies.svruptime]]
     modId = "neoforge"

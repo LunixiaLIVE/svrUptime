@@ -5,6 +5,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @Mod("svruptime")
@@ -18,5 +19,8 @@ public class SvrUptimeNeoForge {
 
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, e ->
             SvrUptimeCommon.onServerTick(e.getServer()));
+
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e ->
+            SvrUptimeCommon.onServerStopped());
     }
 }
